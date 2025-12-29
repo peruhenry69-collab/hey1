@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>I’m Sorry ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    /* Body & Background */
+    body {
+      margin: 0;
+      font-family: 'Dancing Script', cursive;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      position: relative;
+    }
+
+    /* Card */
+    .card {
+      background: rgba(255,255,255,0.95);
+      padding: 35px 30px;
+      border-radius: 25px;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+      z-index: 2;
+      animation: fadeIn 2s ease;
+    }
+
+    h1 {
+      color: #e63946;
+      font-size: 2em;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.7;
+      color: #333;
+      opacity: 0;
+    }
+
+    button {
+      margin: 15px 10px;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .primary {
+      background: #e63946;
+      color: white;
+    }
+
+    .primary:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      color: #ff4d6d;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+    }
+
+    /* Sun glow */
+    .sun {
+      display: inline-block;
+      font-size: 32px;
+      animation: sunGlow 2.5s ease-in-out infinite, sunRotate 4s linear infinite;
+    }
+
+    @keyframes sunGlow {
+      0% { transform: scale(1); filter: drop-shadow(0 0 5px #ffcc00); }
+      50% { transform: scale(1.3); filter: drop-shadow(0 0 20px #ffdd55); }
+      100% { transform: scale(1); filter: drop-shadow(0 0 5px #ffcc00); }
+    }
+
+    @keyframes sunRotate {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(10deg) scale(1.3); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      font-size: 45px;
+      animation: balloonUp 6s ease-in forwards;
+      pointer-events: none;
+    }
+
+    @keyframes balloonUp {
+      to { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      animation: confettiFall 4s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes confettiFall {
+      to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1 id="title">I’m Sorry 💔</h1>
+
+    <p class="fadeText" id="mainText1">I made mistakes, and I’ll never ever repeat them in the future.</p>
+    <p class="fadeText" id="mainText2">Please be my sun, Manju — <span class="sun">☀️</span></p>
+    <p class="fadeText" id="mainText3">The light that guides me always ❤️</p>
+
+    <button id="forgiveBtn" class="primary" onclick="forgive()">Will you forgive me? 🥺</button>
+
+    <p id="response" class="hidden">
+      Thank you for forgiving me, Manju 💖<br>
+      I promise to cherish you always 🌸
+    </p>
+  </div>
+
+  <script>
+    let celebrated = false;
+
+    // Fade in text one by one
+    const fadeTexts = document.querySelectorAll('.fadeText');
+    fadeTexts.forEach((p, i) => {
+      setTimeout(() => p.style.opacity = 1, i * 1200);
+    });
+
+    // Floating hearts
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 25 + 15 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, 300);
+
+    function forgive() {
+      if (celebrated) return;
+      celebrated = true;
+
+      document.getElementById("title").innerText = "Thank you, Manju ❤️";
+      document.getElementById("response").classList.remove("hidden");
+      document.getElementById("forgiveBtn").disabled = true;
+
+      launchBalloons();
+      launchConfetti();
+    }
+
+    function launchBalloons() {
+      for (let i = 0; i < 20; i++) {
+        const b = document.createElement("div");
+        b.className = "balloon";
+        b.innerHTML = ["🎈","🎉","🎊"][Math.floor(Math.random()*3)];
+        b.style.left = Math.random() * 100 + "vw";
+        b.style.animationDuration = (Math.random() * 3 + 4) + "s";
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 6000);
+      }
+    }
+
+    function launchConfetti() {
+      for (let i = 0; i < 60; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.backgroundColor = `hsl(${Math.random()*360},100%,50%)`;
+        c.style.animationDuration = Math.random() * 2 + 3 + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 5000);
+      }
+    }
+  </script>
+
+</body>
+</html>
